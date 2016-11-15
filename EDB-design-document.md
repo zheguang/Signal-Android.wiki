@@ -12,9 +12,9 @@ Signal supports search based on contacts.  We can expand this search based on me
 Expand the search based on message body.
 
 # EDB setup:
+Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 
 ## Current functionality
-Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 1. The UI starts at `ImportExportActivity`.
 2. This activity has two tabs, one for import and one for export.  The implementation of each tab is a corresponding fragment. 
 3. The `ImportFragment` creates the view of a list of options.  One of which is for importing SMS.  The implementation is a `DatabaseMigrationActivity` followed by a `ConversationListActivity`.  The latter is a view redirection, started when the former is completed. 
