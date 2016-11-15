@@ -1,5 +1,5 @@
 # EDB search:
-Signal supports search based on contacts.  We can expand this search based on message body, given that the messages are stored in EDB.
+Signal supports search based on contacts.  We can expand this search based on message body, given that the messages are stored in EDB.  This way we can build upon the existing search UI.
 
 ## Current functionality
 1. The UI starts in `ConversationListActivity`.
