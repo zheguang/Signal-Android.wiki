@@ -4,7 +4,7 @@ Signal supports search based on contacts.  We can expand this search based on me
 ## Current functionality
 1. The UI starts in `ConversationListActivity`.
 2. The activity initializes search within `initializeSearch`, which sets a callback for query submission on `ConversationListFragment`.  This callback passes the search query string as a filter to `ConversationListFragment.queryFilter`.
-3. The `ConversationListFragment` is re-created / re-loaded once the `queryFilter` is set.  The reload is through `ConversationListLoader` (in `ConversationListFragment.onCreateLoader`), which uses the `queryFilter` as the `filter`.
+3. The `ConversationListFragment` is re-created / re-loaded once the `queryFilter` is set to display the filtered conversations.  The reload is through `ConversationListLoader` (in `ConversationListFragment.onCreateLoader`), which uses the `queryFilter` as the `filter`.
 4. The `ConversationListLoader` creates a cursor on the database to perform search based on the filter.  Currently it supports only search based on contacts.
 
 
