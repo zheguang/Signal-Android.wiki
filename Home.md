@@ -12,9 +12,14 @@ Signal supports search based on contacts.  We can expand this search based on me
 Expand the search based on message body.
 
 # EDB setup
-The main issue with EDB setup is that it needs to build a multi-map for messages.  After installing Signal, the `sms` table is empty.  The only way to add tuples to the table is through receiving new text messages or importing from an existing SMS app. 
+The main issue with EDB setup is that it needs to build a multi-map for messages.  After installing Signal, the `sms` table is empty.  The only way to add tuples to the table is through receiving new text messages or importing from an existing SMS app.
 
-## EDB setup from import
+## EDB setup from existing Signal SMS
+This is easiest to test on an Android Emulator.  We assume there are existing SMS in Signal (either from importing form another SMS app or from receiving SMS to Signal).  We provide a button in the `Export` tab to set up an EDB on the *existing* Signal SMS.  To handle update, please refer to [EDB update](#EDB update).
+
+###   
+
+## EDB setup from existing SMS app
 Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 
 ### Current functionality
