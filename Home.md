@@ -24,7 +24,7 @@ This is easiest to test on an Android Emulator.  We assume there are existing SM
 4. Create LEX2lev.  Find a place to store this instance.
 5. Use LEX2lev instance to do search.  See [EDB Search](#edb-search).
 
-## EDB setup from existing SMS app
+## EDB setup from existing SMS app (not supported)
 Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 
 ### Current functionality
