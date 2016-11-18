@@ -8,6 +8,12 @@ Signal supports search based on contacts.  We can expand this search based on me
 4. The `ConversationListLoader` creates a cursor on the database to perform search based on the filter.  Currently it supports only search based on contacts.
 5. The `ConversationListLoader` returns a cursor of a list of conversations, filtered by phone numbers indicated by the filter.  First, it retrieves the phone numbers that contains the searched words in the filter from the Android contacts (`ContactAccessor#getNumbersForThreadSearchFilter`). Then it uses these phone numbers to retrieve threads from `thread` table.
 
+When clicking a conversation from the conversation list:
+1. This is during setup time: `ConversationListAdapter.onCreateItemViewHolder` sets a on-click callback for `ConversationListItem`.
+2. `ConversationListFragment.onItemClick` gets called. 
+3. `ConversationListActivity.onCreateConversation`
+4. `ConversationActivity`
+
 
 ## TODO
 Expand the search based on message body.
