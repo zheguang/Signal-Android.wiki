@@ -17,5 +17,9 @@ The phone numbers can be translated to recipient ids by `CanonicalAddressDatabas
 
 * It seems a phone number is equivalent to an address.  A recipient id is equivalent to an address id.  There is also an address device id, which is something else.  The contact name is not stored anywhere in the Signal tables, but can be looked up from the content resolver, which is a URI resource on Android.
 
+## Conversation and Conversation List
+* A conversation corresponds to a thread.  (See `ConversationLoader`)  The query goes to `MmsSmsDatabase`, which is a union of `sms` and `mms` tables.
+* A conversation list 
+
 # Resource
 [Emulator Documentation](https://developer.android.com/studio/run/emulator.html)
