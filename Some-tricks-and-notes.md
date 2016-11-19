@@ -21,5 +21,35 @@ The phone numbers can be translated to recipient ids by `CanonicalAddressDatabas
 * A conversation corresponds to a thread.  (See `ConversationLoader`)  The query goes to `MmsSmsDatabase`, which is a union of `sms` and `mms` tables.
 * A conversation list 
 
+```sql
+SELECT _id, unique_row_id, body, type, thread_id, address, address_device_id, subject, date_sent, date_received, m_type, msg_box, status, part_count, ct_l, tr_id, m_size, exp, st, delivery_receipt_count, mismatched_identities, network_failures, subscription_id, expires_in, expire_started, transport_type, attachment_id, unique_id, mid, data_size, _data, ct, cl, cd, name, pending_push 
+
+FROM (
+  SELECT DISTINCT date_sent AS date_sent, date AS date_received, _id, 'SMS::' || _id || '::' || date_sent AS unique_row_id, NULL AS attachment_id, body, read, thread_id, type, address, address_device_id, subject, NULL AS m_type, NULL AS msg_box, status, NULL AS part_count, NULL AS ct_l, NULL AS tr_id, NULL AS m_size, NULL AS exp, NULL AS st, delivery_receipt_count, mismatched_identities, subscription_id, expires_in, expire_started, NULL AS network_failures, 'sms' AS transport_type, NULL AS unique_id, NULL AS mid, NULL AS data_size, NULL AS _data, NULL AS ct, NULL AS cl, NULL AS cd, NULL AS name, NULL AS pending_push 
+  
+  FROM sms 
+  
+  WHERE (thread_id = 1) 
+  
+  UNION ALL 
+  
+  SELECT DISTINCT date AS date_sent, date_received AS date_received, mms._id AS _id, 'MMS::' || mms._id || '::' || date AS unique_row_id, part._id AS attachment_id, body, read, thread_id, NULL AS type, address, address_device_id, NULL AS subject, m_type, msg_box, NULL AS status, part_count, ct_l, tr_id, m_size, exp, st, delivery_receipt_count, mismatched_identities, subscription_id, expires_in, expire_started, network_failures, 'mms' AS transport_type, unique_id, NULL AS mid, data_size, NULL AS _data, ct, cl, cd, name, pending_push 
+  
+  FROM mms 
+  
+  LEFT OUTER JOIN part ON part._id = (
+
+    SELECT part._id 
+    
+    FROM part WHERE part.mid = mms._id LIMIT 1
+  )
+  
+  WHERE (thread_id = 1) 
+  
+  ORDER BY date_received DESC 
+  LIMIT 1
+)
+```
+
 # Resource
 [Emulator Documentation](https://developer.android.com/studio/run/emulator.html)
