@@ -19,8 +19,8 @@ The phone numbers can be translated to recipient ids by `CanonicalAddressDatabas
 
 ## Conversation and Conversation List
 * A conversation corresponds to a thread.  (See `ConversationLoader`)  The query goes to `MmsSmsDatabase`, which is a union of `sms` and `mms` tables.
-* A conversation list 
 
+For an example:
 ```sql
 SELECT _id, unique_row_id, body, type, thread_id, address, address_device_id, subject, date_sent, date_received, m_type, msg_box, status, part_count, ct_l, tr_id, m_size, exp, st, delivery_receipt_count, mismatched_identities, network_failures, subscription_id, expires_in, expire_started, transport_type, attachment_id, unique_id, mid, data_size, _data, ct, cl, cd, name, pending_push 
 
