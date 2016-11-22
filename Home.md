@@ -1,3 +1,6 @@
+# Branch
+[cs295](https://github.com/zheguang/Signal-Android/tree/cs295)
+
 # EDB search:
 Signal supports search based on contacts.  We can expand this search based on message body, given that the messages are stored in EDB.  This way we can build upon the existing search UI.
 
