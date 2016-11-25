@@ -57,5 +57,8 @@ FROM (
 * Conversation Loader (getCursor)
 * MmsSmsDatabase
 
+## Master Secret
+`MasterSecret` is set in `PassphraseRequiredActionBarActivity`.  The subclass of this activity, `ConversationListActivity`, is the app entry point.
+
 # Resource
 [Emulator Documentation](https://developer.android.com/studio/run/emulator.html)
