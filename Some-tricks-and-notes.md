@@ -75,6 +75,10 @@ The flow from clicking a conversation item:
 ...
 11-26 15:57:11.654 4336-4336/org.thoughtcrime.securesms W/MessageRetrievalService: Active Count: 1
 ```
+1. `ConversationListFragment.onItemClick`, `handleCreateConversation`
+2. `ConversationSelectedListener` (or its concrete class `ConversationListActivity`) `onCreateConversation`.
+3. Intent for `ConversationActivity`
+4. `ConversationFragment.onCreateLoader`
 
 ## Master Secret
 `MasterSecret` is set in `PassphraseRequiredActionBarActivity`.  The subclass of this activity, `ConversationListActivity`, is the app entry point.
