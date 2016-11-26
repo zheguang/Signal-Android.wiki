@@ -57,6 +57,25 @@ FROM (
 * Conversation Loader (getCursor)
 * MmsSmsDatabase
 
+## Conversation
+The flow from clicking a conversation item:
+```
+11-26 15:57:10.706 4336-4336/org.thoughtcrime.securesms W/PassphraseRequiredActionBarActivity: onCreate(null)
+11-26 15:57:10.710 4336-4336/org.thoughtcrime.securesms W/ExperienceUpgradeActivity: getExperienceUpgrade(211)
+11-26 15:57:10.713 4336-4336/org.thoughtcrime.securesms W/PassphraseRequiredActionBarActivity: routeApplicationState(), state: 0
+11-26 15:57:10.720 4336-4336/org.thoughtcrime.securesms W/PassphraseRequiredActionBarActivity: initializeClearKeyReceiver()
+11-26 15:57:10.721 4336-4336/org.thoughtcrime.securesms W/ConversationActivity: onCreate()
+11-26 15:57:10.883 4336-4336/org.thoughtcrime.securesms W/QuickAttachmentDrawer: updateControlsView()
+11-26 15:57:11.462 4336-4336/org.thoughtcrime.securesms I/ConversationFragment: onCreateLoader
+11-26 15:57:11.463 4336-4387/org.thoughtcrime.securesms I/ConversationLoader: getCursor
+11-26 15:57:11.464 4336-4387/org.thoughtcrime.securesms W/MmsSmsDatabase: Executing query: ...
+...
+11-26 15:57:11.478 4336-4336/org.thoughtcrime.securesms W/PassphraseRequiredActionBarActivity: onResume()
+11-26 15:57:11.543 4336-8676/org.thoughtcrime.securesms W/MmsSmsDatabase: Executing query: ...
+...
+11-26 15:57:11.654 4336-4336/org.thoughtcrime.securesms W/MessageRetrievalService: Active Count: 1
+```
+
 ## Master Secret
 `MasterSecret` is set in `PassphraseRequiredActionBarActivity`.  The subclass of this activity, `ConversationListActivity`, is the app entry point.
 
