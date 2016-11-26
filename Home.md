@@ -22,6 +22,10 @@ When clicking a conversation from the conversation list:
 ## TODO
 Expand the search based on message body.
 
+1. (done) filter conversation list by searched keyword
+3. show one conversation item per matched message. 
+2. within a conversation, center around the matched message.
+
 # EDB setup
 The main issue with EDB setup is that it needs to build a multi-map for messages.  After installing Signal, the `sms` table is empty.  The only way to add tuples to the table is through receiving new text messages or importing from an existing SMS app.
 
