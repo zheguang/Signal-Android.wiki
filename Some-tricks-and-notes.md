@@ -82,7 +82,24 @@ The flow from clicking a conversation item:
 
 ## Master Secret
 * `MasterSecret` is obtained in `PassphraseRequiredActionBarActivity`.  The subclass of this activity, `ConversationListActivity`, is the app entry point.
-* `MasterSecret` is created in `PassphraseCreateActivity`.
+* `MasterSecret` is created in `PassphraseCreateActivity.doInBackground`.  The `passphrase` is used as the argument for `MasterSecretUtil.generateMasterSecret`.
+
+The `MasterSecret` has the following components:
+- encryption secret: AES generated secret key
+- MAC secret: HmacSHA1 generated secret key
+- passphrase: string input from the user
+- Randomization: 
+  - encryption salt: SHA1PRNG random key
+  - MAC salt: SHA1PRNG random key
+  - passphrase iterations: function of the elapse time of `SecretKeyFactory.generateSecret` and passphrase
+
+The `MasterSecret` is only a pair of the encryption secret and the MAC secret.  The other components are saved to the `context`, in particular:
+- encryption salt
+- MAC salt
+- passphrase iterations
+- `master_secret`: combination of all the components
+
+Note that the `MasterSecret` is different from the `context`'s `master_secret`, where the former is independent of the passphrase.
 
 # Resource
 [Emulator Documentation](https://developer.android.com/studio/run/emulator.html)
