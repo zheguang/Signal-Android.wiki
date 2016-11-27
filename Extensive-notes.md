@@ -102,6 +102,7 @@ The `MasterSecret` is only a pair of the encryption secret and the MAC secret.  
 Note that the `MasterSecret` is different from the `context`'s `master_secret`, where the former is independent of the passphrase.
 
 When a user first initializes Signal, a few secrets are generated:
+
 1. A 128-bit symmetric encryption key
 2. A 160-bit symmetric MAC key
 3. An Elliptic curve cryptographic (ECC) keypair
