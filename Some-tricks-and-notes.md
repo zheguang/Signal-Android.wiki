@@ -81,7 +81,8 @@ The flow from clicking a conversation item:
 4. `ConversationFragment.onCreateLoader`
 
 ## Master Secret
-`MasterSecret` is set in `PassphraseRequiredActionBarActivity`.  The subclass of this activity, `ConversationListActivity`, is the app entry point.
+* `MasterSecret` is obtained in `PassphraseRequiredActionBarActivity`.  The subclass of this activity, `ConversationListActivity`, is the app entry point.
+* `MasterSecret` is created in `PassphraseCreateActivity`.
 
 # Resource
 [Emulator Documentation](https://developer.android.com/studio/run/emulator.html)
