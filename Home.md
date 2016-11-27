@@ -42,22 +42,5 @@ This is easiest to test on an Android Emulator.  We assume there are existing SM
 ## EDB setup from existing SMS app (not supported)
 Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 
-### Current functionality
-1. The UI starts at `ImportExportActivity`.
-2. This activity has two tabs, one for import and one for export.  The implementation of each tab is a corresponding fragment. 
-3. The `ImportFragment` creates the view of a list of options.  One of which is for importing SMS.  The implementation is a `DatabaseMigrationActivity` followed by a `ConversationListActivity`.  The latter is a view redirection, started when the former is completed. 
-4. The `DatabaseMigrationActivity` has an `importButton`, which creates an intent of `ApplicationMigrationService`.  It gets an extra of `master_secret`.
-5. The `ApplicationMigrationService` uses `SmsMigrator.migrateDatabase` to do the work.  For each conversation, the insertion to the sms-db happens in `SmsMigrator.migrateConversation`.
-6. The message bodies of the migrated messages seem to be encrypted.  The encryption appears to be in `SmsMigrator.migrateConversation`. It calls `SmsMigrator.getContentValuesForRow`, which in turns calls `addEncryptedStringToStatement` with the `masterSecret` and the message body.
-
-### TODO
-1. Upon insertion into the database, create a multi-map of words in message body to message id. (The message id is stored as the primary key `_id` of the `sms` table. It seems to be implicitly set by the cursor either before or after the insert statement execution.  Either way we can get it from the cursor by `cursor.getColumnIndexOrThrow(SmsDatabse.ID)`.
-2. After all the messages were inserted, the multi-map is used to create a LEX2lev EDB.
-3. The first step is to store the LEX2lev EDB as a data member to the `EncryptedSmsDatabase`.  This may not be ideal as it is unclear when the `EncryptedSmsDatabase` would be reset.  We can experiment with the following storage options:
-* `SharedPreferences`
-* A file in the internal storage
-* A row in a SQLite database table (one-row table called 'edb').
-All this option entails serializing the LEX2lev EDB.
-
 # EDB update
 We need to use RH2lev as the construction in `Edb`.
