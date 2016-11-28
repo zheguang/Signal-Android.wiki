@@ -1,4 +1,4 @@
-# EDB search:
+# EDB search (done):
 Signal supports search based on contacts.  We can expand this search based on message body, given that the messages are stored in EDB.  This way we can build upon the existing search UI.
 
 ## Current functionality
@@ -23,7 +23,7 @@ Expand the search based on message body.
 2. (done) filter conversation list by searched keyword
 2. (done) filter messages within a conversation by searched keyword
 
-# EDB setup
+# EDB setup (done)
 The main issue with EDB setup is that it needs to build a multi-map for messages.  After installing Signal, the `sms` table is empty.  The only way to add tuples to the table is through receiving new text messages or importing from an existing SMS app.
 
 ## EDB setup from existing Signal SMS
@@ -33,11 +33,10 @@ This is easiest to test on an Android Emulator.  We assume there are existing SM
 1. (done) Add a button to `ExportFragment` view about "Set up EDB". 
 2. (done) Add handler for EDBSetup.
 3. (done) Create cursor to read each messages from the EDB and create a multi-map of each word in a given message body to the message id.
-4. (done, baring persistent storage for EDB) Create LEX2lev.  Find a place to store this instance.
-5. Use LEX2lev instance to do search.  See [EDB Search](#edb-search).
+4. (done) Create LEX2lev.  Find a place to store this instance.
 
 ## EDB setup from existing SMS app (not supported)
 Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 
 # EDB update
-We need to use RH2lev as the construction in `Edb`.
+We need to use `RH2lev` as the construction in `Edb`.
