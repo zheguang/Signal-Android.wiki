@@ -26,7 +26,7 @@ Expand the search based on message body.
 # EDB setup (done)
 The main issue with EDB setup is that it needs to build a multi-map for messages.  After installing Signal, the `sms` table is empty.  The only way to add tuples to the table is through receiving new text messages or importing from an existing SMS app.
 
-## EDB setup from existing Signal SMS
+## EDB setup from existing Signal SMS (done)
 This is easiest to test on an Android Emulator.  We assume there are existing SMS in Signal (either from importing form another SMS app or from receiving SMS to Signal).  We provide a button in the `Export` tab to set up an EDB on the *existing* Signal SMS.  To handle new incoming SMS after the EDB setup, please refer to [EDB update](#edb-update).
 
 ### TODO (done)
@@ -38,5 +38,5 @@ This is easiest to test on an Android Emulator.  We assume there are existing SM
 ## EDB setup from existing SMS app (not supported)
 Signal supports importing from a pre-existing SMS app.  We can simply redirect the data into a LEX2lev EDB.  
 
-# EDB update
+# EDB update (done)
 We need to use `RH2lev` as the construction in `Edb`.
