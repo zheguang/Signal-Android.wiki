@@ -109,5 +109,23 @@ When a user first initializes Signal, a few secrets are generated:
 
 The `MasterSecret` includes 1 and 2.
 
+# Asymmetric encryption
+`AsymmetricMasterCipher` is used to asymmetricly encrypt local data.  This is used in the case where TextSecure receives an SMS, but the user's local encryption passphrase is not cached (either because of a timeout, or because it hasn't yet been entered). 
+
+In this case, we have access to the public key of a local keypair.  We encrypt the message with this, and put it into the DB.  When the user enters their passphrase, we can get access to the private key of the local keypair, decrypt the message, and replace it into the DB with symmetric encryption. 
+
+The encryption protocol is as follows:
+
+1. Generate an ephemeral keypair.
+2. Do ECDH with the public key of the local durable keypair.
+3. Do KMF with the ECDH result to obtain a master secret.
+4. Encrypt the message with that master secret.
+
+The code path that does step 4 is in`MasterSecretDecryptJob.onRun`:
+
+- `EncryptingSmsDatabase.getDecryptingInProgressMessages`
+- `MasterSecretDecryptJob.getAsymmetricDecryptedBody`
+- `EncryptingSmsDatabase.updateMessageBody`
+
 # Resource
 [Emulator Documentation](https://developer.android.com/studio/run/emulator.html)
